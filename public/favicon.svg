@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Sudhanshu favicon</title>
+  <desc id="desc">A dark terminal-style icon with a green monogram S and cursor.</desc>
+  <rect width="128" height="128" rx="24" fill="#0a0a0a"/>
+  <path fill="#1a1a1a" d="M24 24h80v80H24z"/>
+  <path fill="none" stroke="#404040" stroke-width="4" d="M26 26h76v76H26z"/>
+  <path fill="#39ff6a" d="M40 40h50v12H56v12h28c9 0 16 7 16 16v8c0 9-7 16-16 16H38V92h46a4 4 0 0 0 4-4v-8a4 4 0 0 0-4-4H56c-9 0-16-7-16-16z"/>
+  <path fill="#ededed" d="M34 38l-10 10 10 10 7-7-3-3 3-3z"/>
+  <rect x="76" y="108" width="28" height="8" fill="#39ff6a"/>
+</svg>
