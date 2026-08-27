@@ -8,30 +8,30 @@ import { useEffect, useMemo, useState } from 'react'
 const projects = [
   {
     sequence: '01_',
-    title: 'Mess Management System',
+    title: 'URL Shortener',
     description:
-      'MERN platform for student mess operations: role-based access, Razorpay payments, JWT auth, Cloudinary uploads, and workflows scaled for 300+ students.',
-    stack: ['MongoDB', 'Express', 'React', 'Node', 'Razorpay', 'JWT', 'Cloudinary'],
-    visual: 'database',
-    link: 'https://github.com/sudhanshu-on/Mess-Management-System',
+      'Developed and deployed a scalable URL shortener with Base62 encoding, custom aliases, TTL-based expiration, and 302 redirects.',
+    stack: ['MongoDB', 'Express', 'TypeScript', 'Node', 'Redis', 'Express'],
+    visual: 'shortener',
+    link: 'https://github.com/sudhanshu-on/Url_Shortner',
   },
   {
     sequence: '02_',
     title: 'Real-Time Multi-User Edit Pad',
     description:
-      'Flask and React marketplace where mentors publish sessions, peers book time, Razorpay handles checkout, and PostgreSQL keeps the schema honest.',
-    stack: ['Flask', 'React', 'PostgreSQL', 'REST API', 'Razorpay'],
-    visual: 'payment',
+      'A real-time collaborative editing tool for multiple users to work together on the same document simultaneously.',
+    stack: ['Express', 'React', 'MongoDB', 'REST API', 'WebSockets'],
+    visual: 'editor',
     link: 'https://github.com/sudhanshu-on/Real-Time-Multi-User-Edit-Pad',
   },
   {
     sequence: '03_',
-    title: 'Flask Video Clipper',
+    title: 'Take a Break',
     description:
-      'A focused video clipping tool with a Flask backend, glassmorphism frontend, and a JavaScript interaction layer for quick timeline edits.',
-    stack: ['Flask', 'JavaScript', 'HTML', 'CSS', 'Video Tools'],
-    visual: 'waveform',
-    link: 'https://github.com/sudhanshu-on/Flask-Video-Clipper',
+      'A web application that reminds users to take breaks at regular intervals, promoting better health and productivity.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Web APIs'],
+    visual: 'break',
+    link: 'https://github.com/sudhanshu-on/Take-a-Break',
   },
 ]
 

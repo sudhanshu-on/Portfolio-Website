@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 
 const groups = [
-  ['Languages', 'JavaScript, Python, C++, Java, SQL'],
+  ['Languages', 'JavaScript, TypeScript, Python, C++, Java, SQL'],
   ['Frontend', 'React, Vite, HTML5, CSS3, 3D (three.js basics)'],
-  ['Backend', 'Flask, Express, Node.js, REST APIs, Rust'],
-  ['Database', 'PostgreSQL, MongoDB, Cassandra, Neo4j, schema design'],
+  ['Backend', 'Flask, Express, Node.js, REST APIs'],
+  ['Database', 'PostgreSQL, MongoDB, Cassandra, Neo4j, Schema Design'],
   ['Tools', 'Git, Razorpay, Cloudinary, Linux, Docker, AWS (S3, EC2)'],
 ]
 

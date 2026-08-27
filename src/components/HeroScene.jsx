@@ -42,22 +42,44 @@ function useScrollProgress() {
 
 function Particles({ reduced }) {
   const pointsRef = useRef(null)
-  const [count] = useState(() => (window.innerWidth < 760 ? 180 : 340))
-  const positions = useMemo(() => {
-    const values = new Float32Array(count * 3)
+  // Low density count for subtle pixel snowflakes
+  const [count] = useState(() => (window.innerWidth < 760 ? 45 : 85))
+
+  const { positions, speeds, offsets } = useMemo(() => {
+    const pos = new Float32Array(count * 3)
+    const spd = new Float32Array(count)
+    const off = new Float32Array(count)
+
     for (let index = 0; index < count; index += 1) {
-      values[index * 3] = seededOffset(index, 1) * 18
-      values[index * 3 + 1] = seededOffset(index, 2) * 12
-      values[index * 3 + 2] = seededOffset(index, 3) * 10
+      pos[index * 3] = seededOffset(index, 1) * 16
+      pos[index * 3 + 1] = seededOffset(index, 2) * 14
+      pos[index * 3 + 2] = seededOffset(index, 3) * 8 - 2
+
+      spd[index] = 0.08 + Math.abs(seededOffset(index, 4)) * 0.12
+      off[index] = seededOffset(index, 5) * Math.PI * 2
     }
-    return values
+    return { positions: pos, speeds: spd, offsets: off }
   }, [count])
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (reduced || !pointsRef.current) return
-    pointsRef.current.rotation.x += delta * 0.006
-    pointsRef.current.rotation.y += delta * 0.01
-    pointsRef.current.rotation.z += delta * 0.004
+    const attr = pointsRef.current.geometry.attributes.position
+    const array = attr.array
+    const time = clock.elapsedTime
+
+    for (let i = 0; i < count; i += 1) {
+      // Gentle downward snowfall movement
+      array[i * 3 + 1] -= delta * speeds[i]
+      // Subtle horizontal sway like floating snow
+      array[i * 3] += Math.sin(time * 0.8 + offsets[i]) * delta * 0.08
+
+      // Wrap back to top when falling below threshold
+      if (array[i * 3 + 1] < -7) {
+        array[i * 3 + 1] = 7
+        array[i * 3] = seededOffset(i, time) * 16
+      }
+    }
+    attr.needsUpdate = true
   })
 
   return (
@@ -71,10 +93,10 @@ function Particles({ reduced }) {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="#ededed"
+        color="#ffffff"
         transparent
-        opacity={0.22}
-        size={0.018}
+        opacity={0.38}
+        size={0.035}
         sizeAttenuation
       />
     </points>

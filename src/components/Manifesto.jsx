@@ -20,12 +20,6 @@ function Manifesto() {
         <p>
           Crazy about how big companies make their way out to handle huge traffic and how they manage to keep their services up and running. Hats off!
         </p>
-        <p>
-          Other pull chicks i pull code. We are not same bro.
-        </p>
-        <p>
-          Want to die without regrets, love to embaress myself like i am doing right now.
-        </p>
       </motion.div>
     </section>
   )
